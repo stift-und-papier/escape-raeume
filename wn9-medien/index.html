@@ -747,15 +747,24 @@ function figur(o){
   const s = o.s || 1, haut = o.haut || F.haut1, haar = o.haar || '#4a3526';
   let g = '';
   /* Arme hinter dem Körper */
-  const arm = (x1, y1, x2, y2, farbe) => '<path d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + '" stroke="' + F.linie + '" stroke-width="26" stroke-linecap="round"/>'
-    + '<path d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + '" stroke="' + farbe + '" stroke-width="20" stroke-linecap="round"/>'
-    + '<circle cx="' + x2 + '" cy="' + y2 + '" r="12" fill="' + haut + '" ' + L + '/>';
+  /* Arme immer angewinkelt (Schulter, Ellbogen, Hand), nie gestreckt nach oben */
+  const arm = (pk, farbe, hand) => {
+    const d = 'M' + pk.join(' L');
+    const [hx, hy] = pk[pk.length - 1].split(' ').map(Number);
+    return '<path d="' + d + '" stroke="' + F.linie + '" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+      + '<path d="' + d + '" stroke="' + farbe + '" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+      + (hand === false ? '' : '<circle cx="' + hx + '" cy="' + hy + '" r="12" fill="' + haut + '" ' + L + '/>');
+  };
   if(o.zopf) g += '<ellipse cx="34" cy="-222" rx="16" ry="26" fill="' + haar + '" ' + L + ' transform="rotate(30 34 -222)"/>';
-  if(o.arm === 'zeigen') g += arm(55, -125, 118, -168, o.oberteil);
-  if(o.arm === 'handy') g += arm(55, -125, 70, -190, o.oberteil);
-  if(o.arm === 'winken') g += arm(55, -125, 100, -230, o.oberteil);
-  if(o.arm === 'jubeln') g += arm(55, -125, 95, -250, o.oberteil) + arm(-55, -125, -95, -250, o.oberteil);
-  if(o.arm === 'halten') g += arm(55, -120, 80, -60, o.oberteil) + arm(-55, -120, -80, -60, o.oberteil);
+  /* zeigen: Unterarm waagerecht nach vorn, Hand auf Brusthöhe */
+  if(o.arm === 'zeigen') g += arm(['55 -125', '86 -82', '132 -96'], o.oberteil);
+  /* handy: Handy vor der Brust, Ellbogen unten */
+  if(o.arm === 'handy') g += arm(['55 -125', '84 -78', '82 -132'], o.oberteil);
+  /* winken: Ellbogen seitlich unten, Unterarm senkrecht, offene Hand neben dem Kopf */
+  if(o.arm === 'winken') g += arm(['55 -125', '96 -100', '100 -168'], o.oberteil);
+  /* jubeln: beide Arme angewinkelt, Fäuste auf Schulterhöhe (Freude-Geste) */
+  if(o.arm === 'jubeln') g += arm(['55 -125', '92 -86', '94 -146'], o.oberteil) + arm(['-55 -125', '-92 -86', '-94 -146'], o.oberteil);
+  if(o.arm === 'halten') g += arm(['55 -120', '80 -60'], o.oberteil) + arm(['-55 -120', '-80 -60'], o.oberteil);
   /* Körper */
   g += '<path d="M-72 0 L-64 -112 Q-60 -140 -28 -144 L28 -144 Q60 -140 64 -112 L72 0Z" fill="' + o.oberteil + '" ' + L + '/>';
   if(o.weste){
@@ -800,7 +809,11 @@ function figur(o){
   if(o.sonnenhut) g += '<ellipse cx="0" cy="-226" rx="66" ry="13" fill="#dcbd72" ' + L + '/><path d="M-34 -228 Q-34 -262 0 -262 Q34 -262 34 -228Z" fill="#dcbd72" ' + L + '/><path d="M-33 -236 L33 -236" stroke="' + F.weinrot + '" stroke-width="7"/>';
   if(o.sonnenbrille) g += '<g stroke="' + F.linie + '" stroke-width="3"><rect x="-28" y="-201" width="22" height="15" rx="5" fill="#3b3631"/><rect x="6" y="-201" width="22" height="15" rx="5" fill="#3b3631"/><path d="M-6 -195 L6 -195"/></g>';
   /* Arme vor dem Körper */
-  if(o.arm === 'handy') g += '<rect x="58" y="-232" width="30" height="50" rx="5" fill="#3b3631" ' + L + '/><rect x="62" y="-226" width="22" height="36" fill="#e9dfc4"/><path d="M64 -196 L70 -204 L75 -200 L82 -218" stroke="' + F.weinrot + '" stroke-width="3" fill="none"/>';
+  if(o.arm === 'handy') g += '<rect x="66" y="-176" width="30" height="50" rx="5" fill="#3b3631" ' + L + '/><rect x="70" y="-170" width="22" height="36" fill="#e9dfc4"/><path d="M72 -140 L78 -148 L83 -144 L90 -162" stroke="' + F.weinrot + '" stroke-width="3" fill="none"/>';
+  /* offene Hand beim Winken: drei kleine Finger nach oben */
+  if(o.arm === 'winken') g += '<path d="M92 -176 L90 -192 M100 -178 L100 -196 M108 -176 L110 -192" stroke="' + F.linie + '" stroke-width="9" stroke-linecap="round"/><path d="M92 -176 L90 -192 M100 -178 L100 -196 M108 -176 L110 -192" stroke="' + haut + '" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="-168" r="12" fill="' + haut + '" ' + L + '/>';
+  /* Zeigefinger beim Zeigen */
+  if(o.arm === 'zeigen') g += '<path d="M138 -98 L156 -102" stroke="' + F.linie + '" stroke-width="10" stroke-linecap="round"/><path d="M138 -98 L156 -102" stroke="' + haut + '" stroke-width="5" stroke-linecap="round"/><circle cx="132" cy="-96" r="12" fill="' + haut + '" ' + L + '/>';
   if(o.arm === 'verschraenkt') g += '<path d="M-58 -96 Q0 -70 58 -96 L58 -76 Q0 -50 -58 -76Z" fill="' + o.oberteil + '" ' + L + '/>';
   const fl = o.flip ? -1 : 1;
   return '<g transform="translate(' + o.x + ' ' + o.y + ') scale(' + (s * fl) + ' ' + s + ')" filter="url(#umriss)">' + g + '</g>';
