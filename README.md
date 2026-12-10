@@ -7,6 +7,7 @@ Spielstände bleiben nur auf dem jeweiligen Gerät, es werden keine Daten übert
 | Ordner | Titel | Klasse | Thema |
 |---|---|---|---|
 | `krabat-rechtschreibung-7/` | Die Mühle im Koselbruch | 7 | Rechtschreibung, zum Buch *Krabat* |
+| `wn9-medien/` | Der Eschenbrücker Kurier | 9 | Werte und Normen: Medien zeigen einen Ausschnitt der Wirklichkeit (mit Laufzettel und Lehrkraft-Seite) |
 
 ## Neuen Raum hinzufügen
 1. Spiel als eine HTML-Datei in einen neuen Ordner legen und `index.html` nennen.

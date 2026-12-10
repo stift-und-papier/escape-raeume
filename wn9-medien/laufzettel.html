@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laufzettel: Der Eschenbrücker Kurier</title>
+<!--
+  Laufzettel zum Escape-Room „Der Eschenbrücker Kurier“ (Werte und Normen, Jahrgang 9).
+  Zwei A4-Seiten zum Ausdrucken. Keine Schriften oder Bilder von fremden Servern.
+-->
+<style>
+@page{size:A4;margin:14mm 15mm}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e8e4da;color:#1d1a16;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:11.5pt;line-height:1.35}
+.seite{width:210mm;min-height:297mm;margin:10mm auto;background:#fff;padding:14mm 15mm;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.seite + .seite{page-break-before:always;break-before:page}
+.druckleiste{max-width:210mm;margin:10mm auto 0;display:flex;gap:12px;align-items:center;font-size:16px}
+.druckleiste button{font:inherit;font-weight:700;min-height:48px;padding:8px 20px;border:2px solid #1d1a16;border-radius:10px;background:#f3c453;cursor:pointer}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:21pt;margin:0 0 1mm}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:13pt;margin:0 0 2mm;padding-bottom:1mm;border-bottom:1.5px solid #1d1a16}
+.unterzeile{margin:0 0 4mm;font-size:10.5pt}
+table.kopf{width:100%;border-collapse:collapse;margin-bottom:4mm}
+table.kopf td{border:1px solid #1d1a16;padding:1.5mm 2.5mm;font-size:10.5pt;vertical-align:top;height:10mm}
+table.kopf b{display:block;font-size:8.5pt;text-transform:uppercase;letter-spacing:.04em;color:#4a443b}
+.block{margin-bottom:4mm;break-inside:avoid}
+.hinweis{font-size:10pt;margin:0 0 2.5mm;color:#3a352e}
+.raeume{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.raum{border:1px solid #1d1a16;padding:2mm;text-align:center}
+.raum .nr{font-size:9pt;font-weight:700}
+.raum .name{font-size:8.5pt;min-height:7mm;display:flex;align-items:center;justify-content:center}
+.paar{display:flex;justify-content:center;gap:1.5mm;margin-top:1mm}
+.kasten{width:10mm;height:12mm;border:1.5px solid #1d1a16}
+.passwort{display:flex;gap:1.5mm;margin-top:2mm;align-items:center}
+.passwort span{font-size:10pt;font-weight:700;margin-right:2mm}
+.zeilen{margin-top:1mm}
+.zeile{height:8.5mm;border-bottom:1px solid #8a8378}
+.anfaenge{font-size:9.5pt;color:#4a443b;margin:0 0 1mm}
+.schlagzeile{height:11mm;border:1px solid #8a8378;margin-bottom:1mm}
+.merk-vorgabe{font-size:9.5pt;color:#4a443b;margin:0 0 1mm}
+.extra{border:1.5px dashed #1d1a16;padding:3mm}
+.extra-marke{display:inline-block;font-size:8.5pt;font-weight:700;letter-spacing:.06em;border:1.5px solid #1d1a16;padding:0 2mm;margin-right:2mm}
+.fuss{font-size:8.5pt;color:#6a6358;margin-top:4mm}
+@media print{
+  body{background:#fff}
+  .druckleiste{display:none}
+  .seite{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+}
+@media screen and (max-width:820px){
+  .seite{width:auto;margin:10px;padding:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="druckleiste">
+  <button type="button" onclick="window.print()">Laufzettel drucken</button>
+  <span>Zwei Seiten A4. Am besten beidseitig drucken, ein Blatt pro Person.</span>
+</div>
+
+<!-- ============================ SEITE 1 ============================ -->
+<section class="seite">
+  <h1>Der Eschenbrücker Kurier</h1>
+  <p class="unterzeile">Escape-Room zum Thema Medien. Ihr arbeitet zu zweit. Jede Person füllt einen eigenen Laufzettel aus.</p>
+
+  <table class="kopf">
+    <tr>
+      <td style="width:30%"><b>Fach</b>Werte und Normen</td>
+      <td style="width:14%"><b>Jahrgang</b>9</td>
+      <td><b>Thema</b>Wahrheit und Wirklichkeit: Medien</td>
+    </tr>
+    <tr>
+      <td><b>Datum</b></td>
+      <td colspan="2"><b>Name</b></td>
+    </tr>
+  </table>
+
+  <div class="block">
+    <h2>Die Buchstaben für das Passwort</h2>
+    <p class="hinweis">Nach jedem Raum bekommt ihr zwei Buchstaben. Schreibt sie sofort hier auf. Wenn das iPad abstürzt, braucht ihr sie wieder.</p>
+    <div class="raeume">
+      <div class="raum"><div class="nr">Raum 1</div><div class="name">Der Posteingang</div><div class="paar"><div class="kasten"></div><div class="kasten"></div></div></div>
+      <div class="raum"><div class="nr">Raum 2</div><div class="name">Die Fotoauswahl</div><div class="paar"><div class="kasten"></div><div class="kasten"></div></div></div>
+      <div class="raum"><div class="nr">Raum 3</div><div class="name">Ein Fest, drei Meldungen</div><div class="paar"><div class="kasten"></div><div class="kasten"></div></div></div>
+      <div class="raum"><div class="nr">Raum 4</div><div class="name">Was kommt in die Zeitung?</div><div class="paar"><div class="kasten"></div><div class="kasten"></div></div></div>
+      <div class="raum"><div class="nr">Raum 5</div><div class="name">Auswahl oder Fälschung?</div><div class="paar"><div class="kasten"></div><div class="kasten"></div></div></div>
+    </div>
+    <div class="passwort"><span>Das ganze Passwort:</span>
+      <div class="kasten"></div><div class="kasten"></div><div class="kasten"></div><div class="kasten"></div><div class="kasten"></div>
+      <div class="kasten"></div><div class="kasten"></div><div class="kasten"></div><div class="kasten"></div><div class="kasten"></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Raum 3: Nur Meldung A</h2>
+    <p class="hinweis">Stellt euch vor, jemand liest nur Meldung A von Blitz-News24. Welches Bild vom Fest entsteht? Schreibt zwei bis drei Sätze.</p>
+    <p class="anfaenge">Satzanfänge: Wer nur Meldung A liest, denkt … / In Meldung A fehlt, dass … / Deshalb …</p>
+    <div class="zeilen"><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div></div>
+  </div>
+
+  <div class="block">
+    <h2>Finale: Euer Bericht über das Stadtfest</h2>
+    <p class="hinweis">Schreibt eine eigene Schlagzeile und zwei Sätze. Der Bericht soll fair sein: Schönes und Probleme kommen vor. Nutzt das Faktenblatt und erfindet nichts dazu.</p>
+    <p class="anfaenge">Schlagzeile:</p>
+    <div class="schlagzeile"></div>
+    <p class="anfaenge">Zwei Sätze:</p>
+    <div class="zeilen"><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div></div>
+  </div>
+
+  <p class="fuss">Fotografiert den Laufzettel am Ende und ladet das Foto in OneNote hoch.</p>
+</section>
+
+<!-- ============================ SEITE 2 ============================ -->
+<section class="seite">
+  <div class="block">
+    <h2>Merkkasten</h2>
+    <p class="merk-vorgabe">Ganz am Ende zeigt das iPad einen Merkkasten. Schreibt ihn hier sauber ab.</p>
+    <div class="zeilen">
+      <div class="zeile"></div><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div>
+      <div class="zeile"></div><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div>
+      <div class="zeile"></div><div class="zeile"></div>
+    </div>
+  </div>
+
+  <div class="block extra">
+    <h2><span class="extra-marke">EXTRA</span>Platons Höhlengleichnis</h2>
+    <p class="hinweis">Nur wenn ihr schon fertig seid. Lest die Geschichte auf dem iPad. Beantwortet dann die zwei Fragen.</p>
+    <p class="anfaenge"><b>1. Was könnten heute die Schatten sein?</b></p>
+    <div class="zeilen"><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div></div>
+    <p class="anfaenge" style="margin-top:4mm"><b>2. Wo passt der Vergleich mit den Medien nicht?</b></p>
+    <div class="zeilen"><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div></div>
+  </div>
+
+  <div class="block">
+    <h2>Platz für Notizen</h2>
+    <div class="zeilen"><div class="zeile"></div><div class="zeile"></div><div class="zeile"></div></div>
+  </div>
+</section>
+
+</body>
+</html>
