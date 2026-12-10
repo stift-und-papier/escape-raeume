@@ -704,7 +704,7 @@ const COMICS = {
        blasen:[{wer:'Ihr', text:'Passwort? Das wissen wir nicht!', x:56, y:62, b:40, zeiger:'l'}]},
       {bild:'brodersen', blasen:[{wer:'Herr Brodersen, Online-Chef', text:'Um 18 Uhr muss der Bericht online sein! Schreibt einfach: GEWALT BEIM STADTFEST! Das klicken die Leute!', x:4, y:6, b:52, zeiger:'r', ruf:true}]} ],
     [ {bild:'anruf', kasten:'Da klingelt das Handy. Ein Videoanruf aus dem Urlaub!',
-       blasen:[{wer:'Frau Hallberg, Chefredakteurin', text:'Hallo, ihr zwei! Das Passwort hat zehn Buchstaben. Ihr findet sie in meinen fünf Ordnern.', x:52, y:8, b:45, zeiger:'l'}]},
+       blasen:[{wer:'Frau Hallberg, Chefredakteurin', text:'Hallo, ihr! Das Passwort hat zehn Buchstaben. Ihr findet sie in meinen fünf Ordnern.', x:52, y:8, b:45, zeiger:'l'}]},
       {bild:'anruf2', blasen:[{wer:'Frau Hallberg', text:'Aber bitte: Unser Bericht soll fair und vollständig sein. Nicht nur das, was viele Klicks bringt!', x:4, y:8, b:52, zeiger:'r'}]},
       {bild:'regal', kasten:'Jeder Ordner gibt euch zwei Buchstaben. Schreibt sie auf euren Laufzettel. Noch eine Stunde bis 18 Uhr!'} ]
   ]},
@@ -1218,7 +1218,7 @@ function zeichneStart(){
       h('p', {class:'unterzeile', style:'margin-bottom:12px'}, 'Ein Escape-Room zum Thema Wahrheit und Wirklichkeit in den Medien'),
       txt('Ihr macht ein {{Praktikum|Ihr arbeitet ein paar Tage mit und lernt den Beruf kennen.}} bei der Zeitung „Eschenbrücker Kurier“. Heute müsst ihr ein Rätsel lösen.', 'p'),
       h('p', null, h('b', null, 'Das braucht ihr:')),
-      h('ul', {class:'liste-schritte'}, h('li', null, 'ein iPad für zwei Personen'), h('li', null, 'einen Laufzettel und einen Stift')),
+      h('ul', {class:'liste-schritte'}, h('li', null, 'ein iPad für eure Gruppe'), h('li', null, 'einen Laufzettel und einen Stift')),
       h('p', {class:'leise'}, 'Wörter mit „?“ könnt ihr antippen. Dann seht ihr eine Erklärung.'),
       h('div', {class:'knopfleiste', style:'margin:auto 0 0;justify-content:flex-start;flex-wrap:wrap'},
         h('button', {type:'button', class:'knopf knopf--gross', onclick:() => {
