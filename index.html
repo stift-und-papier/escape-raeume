@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escape-Räume">
+<meta name="format-detection" content="telephone=no">
+<title>Escape-Räume für den Deutschunterricht</title>
+<style>
+/* Farben wie im Krabat-Spiel. Kontraste: Hell auf Nacht 14 : 1, Tinte auf Pergament 14 : 1, Weiß auf Holz 8 : 1 */
+:root{
+  --nacht:#16213a; --nacht2:#22325a;
+  --hell:#f4efe4; --hell-gedaempft:#c3cce0;
+  --pergament:#f7efdc; --pergament2:#ecdfc0; --pergament-rand:#b89a68;
+  --tinte:#2b2116; --tinte-weich:#5a4a36;
+  --holz:#6b4423; --holz-dunkel:#4e3018; --kerze:#f0b54a;
+  --schrift:-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --titelschrift:Georgia, "Times New Roman", serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--schrift);font-size:20px;line-height:1.45;color:var(--hell);
+  background:radial-gradient(ellipse at 80% -10%, #3a4f7f 0%, var(--nacht2) 35%, var(--nacht) 75%) fixed;
+  -webkit-text-size-adjust:100%}
+.rahmen{max-width:1180px;margin:0 auto;padding:40px 28px 48px}
+h1{font-family:var(--titelschrift);font-size:44px;line-height:1.1;margin:0 0 8px}
+.einleitung{color:var(--hell-gedaempft);font-size:21px;margin:0 0 30px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.karte{display:flex;flex-direction:column;height:100%;background:var(--pergament);color:var(--tinte);border-radius:14px;
+  border:2px solid var(--pergament-rand);overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.karte img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:2px solid var(--pergament-rand)}
+.karte .text{display:flex;flex-direction:column;gap:10px;flex:1;padding:18px 22px 22px}
+.karte h2{font-family:var(--titelschrift);font-size:27px;line-height:1.2;margin:0}
+.karte p{margin:0}
+.merkmale{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.merkmale li{background:var(--pergament2);border:1px solid var(--pergament-rand);border-radius:8px;padding:2px 10px;font-size:17px;color:var(--tinte-weich)}
+.knopf{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;border-radius:10px;
+  border:2px solid var(--holz-dunkel);background:var(--holz);color:#fff;font-weight:700;font-size:21px;text-decoration:none;
+  box-shadow:0 3px 0 var(--holz-dunkel);touch-action:manipulation}
+.knopf:active{transform:translateY(2px);box-shadow:0 1px 0 var(--holz-dunkel)}
+.knopf:focus-visible{outline:3px solid var(--kerze);outline-offset:3px}
+.hinweis{margin-top:36px;color:var(--hell-gedaempft);font-size:18px;max-width:780px}
+.hinweis b{color:var(--hell)}
+@media (prefers-reduced-motion: reduce){ .knopf:active{transform:none} }
+</style>
+</head>
+<body>
+<main class="rahmen">
+  <h1>Escape-Räume</h1>
+  <p class="einleitung">Wählt einen Escape-Raum aus. Euer Spielstand bleibt auf diesem iPad gespeichert.</p>
+
+  <ul class="raster">
+    <!-- =================================================================
+         SO KOMMT EIN NEUER ESCAPE-RAUM DAZU
+         1. Spiel-Datei in einen neuen Ordner legen und index.html nennen,
+            z. B. ordner-name/index.html
+         2. Vorschaubild (Querformat 16 : 9) nach bilder/ordner-name.jpg
+         3. Den Block <li> … </li> unten kopieren und die Angaben ändern.
+         ================================================================= -->
+
+    <li>
+      <article class="karte">
+        <img src="bilder/krabat-rechtschreibung-7.jpg" alt="">
+        <div class="text">
+          <h2>Die Mühle im Koselbruch</h2>
+          <ul class="merkmale" aria-label="Angaben">
+            <li>Klasse 7</li>
+            <li>Rechtschreibung</li>
+            <li>zum Buch Krabat</li>
+            <li>75 bis 85 Minuten</li>
+          </ul>
+          <p>Ein Schneesturm hält euch in der Mühle fest. Repariert die Seiten des Mühlenbuchs und öffnet das Tor.</p>
+          <a class="knopf" href="krabat-rechtschreibung-7/">Spielen</a>
+        </div>
+      </article>
+    </li>
+
+  </ul>
+
+  <p class="hinweis"><b>Tipp für das iPad:</b> Tippt in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Dann startet die Seite wie eine App.</p>
+</main>
+</body>
+</html>
