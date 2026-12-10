@@ -26,8 +26,15 @@ body{margin:0;background:#d9d2c3;color:var(--tinte);font-family:-apple-system,"H
 .doppellinie{border-top:2.5px solid var(--tinte);border-bottom:1px solid var(--tinte);height:4px}
 .unterzeile{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--zeitung);font-style:italic;font-size:10pt;padding:1.4mm 0 0}
 
+/* ---------- Kopf mit QR-Code ---------- */
+.kopfraster{display:grid;grid-template-columns:1fr 27mm;gap:5mm;align-items:start;margin-top:2mm}
+.kopfraster .titel{margin-top:0}
+.qr{border:1.2px solid var(--tinte);border-radius:2mm;padding:2mm 2mm 1.2mm;text-align:center;background:#fff}
+.qr svg{display:block;width:22mm;height:22mm;margin:0 auto}
+.qr span{display:block;font-family:var(--hand);font-size:12pt;line-height:1;margin-top:1mm;color:#3d5f7a}
+
 /* ---------- Ausweis (Name, Datum) ---------- */
-.ausweis{display:grid;grid-template-columns:1fr 46mm;gap:4mm;margin:3mm 0 0}
+.ausweis{display:grid;grid-template-columns:1fr 40mm;gap:4mm;margin:3mm 0 0}
 .feldzeile{display:flex;align-items:flex-end;gap:2mm;font-size:8.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .feldzeile span.strich{flex:1;border-bottom:1.2px solid var(--tinte);height:8mm}
 .ausweis-hinweis{font-size:9pt;margin:2mm 0 0;color:#4a3e32}
@@ -113,13 +120,18 @@ body{margin:0;background:#d9d2c3;color:var(--tinte);font-family:-apple-system,"H
 <!-- ============================ SEITE 1 ============================ -->
 <section class="seite">
   <div class="kopfleiste"><span>Werte und Normen · Jahrgang 9</span><span>Laufzettel</span></div>
-  <div class="titel">Eschenbrücker Kurier</div>
-  <div class="doppellinie"></div>
-  <div class="unterzeile"><span>Thema: Wahrheit und Wirklichkeit in den Medien</span><span>Jede Person füllt einen eigenen Laufzettel aus.</span></div>
-
-  <div class="ausweis">
-    <div class="feldzeile">Name <span class="strich"></span></div>
-    <div class="feldzeile">Datum <span class="strich"></span></div>
+  <div class="kopfraster">
+    <div>
+      <div class="titel">Eschenbrücker Kurier</div>
+      <div class="doppellinie"></div>
+      <div class="unterzeile"><span>Thema: Wahrheit und Wirklichkeit in den Medien</span><span>Jede Person füllt einen eigenen Laufzettel aus.</span></div>
+      <div class="ausweis">
+        <div class="feldzeile">Name <span class="strich"></span></div>
+        <div class="feldzeile">Datum <span class="strich"></span></div>
+      </div>
+    </div>
+    <div class="qr"><svg role="img" aria-label="QR-Code zum Escape-Room" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#2b2118" d="M0 0.5h7m1 0h1m3 0h3m1 0h6m1 0h2m1 0h7M0 1.5h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h2m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m6 0h1m1 0h2m4 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h4m2 0h1m2 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m4 0h2m1 0h1m4 0h4m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m3 0h1m1 0h3m4 0h2m3 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h3m2 0h4m1 0h1m1 0h2M0 8.5h1m1 0h2m1 0h3m6 0h5m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2M3 9.5h1m1 0h1m2 0h2m1 0h2m3 0h8m2 0h2m1 0h2m1 0h1M1 10.5h2m3 0h1m2 0h1m1 0h2m1 0h1m2 0h2m3 0h2m2 0h4m1 0h2M0 11.5h1m2 0h3m1 0h2m2 0h1m1 0h2m3 0h2m3 0h2m2 0h1m1 0h1M1 12.5h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h3m2 0h1M3 13.5h3m9 0h1m1 0h1m1 0h2m3 0h2m1 0h1m2 0h2M0 14.5h3m2 0h2m2 0h1m2 0h1m3 0h1m1 0h2m6 0h2m1 0h2M0 15.5h1m1 0h2m4 0h1m2 0h1m4 0h1m2 0h9m2 0h1M3 16.5h1m1 0h9m1 0h2m1 0h6m1 0h2m1 0h3M1 17.5h5m4 0h1m1 0h1m1 0h2m2 0h1m1 0h5m1 0h1m1 0h2m1 0h2M0 18.5h2m3 0h2m5 0h2m1 0h2m4 0h2m4 0h2m1 0h2M2 19.5h3m4 0h1m1 0h2m4 0h2m1 0h1m1 0h2m2 0h1m1 0h1M0 20.5h1m1 0h5m2 0h2m3 0h6m1 0h1m1 0h2m4 0h2m1 0h1M0 21.5h3m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h3m2 0h1m2 0h1m2 0h1m2 0h1M3 22.5h1m2 0h2m2 0h2m1 0h1m2 0h1m4 0h4m1 0h3m1 0h3M1 23.5h3m1 0h1m4 0h1m3 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1M0 24.5h1m1 0h5m1 0h1m3 0h1m1 0h2m1 0h2m1 0h1m1 0h7m2 0h2M8 25.5h3m2 0h5m1 0h1m3 0h2m3 0h2M0 26.5h7m1 0h7m3 0h3m2 0h2m1 0h1m1 0h1m2 0h1M0 27.5h1m5 0h1m1 0h1m2 0h1m4 0h1m1 0h1m1 0h5m3 0h3m1 0h1M0 28.5h1m1 0h3m1 0h1m4 0h4m3 0h2m1 0h1m1 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h3m2 0h8m1 0h2M0 31.5h1m5 0h1m2 0h1m3 0h1m3 0h1m1 0h1m3 0h6m3 0h1M0 32.5h7m1 0h2m1 0h1m3 0h4m2 0h2m5 0h3"/></svg>
+<span>Scannen und<br>los geht’s!</span></div>
   </div>
 
   <div class="abschnitt">
